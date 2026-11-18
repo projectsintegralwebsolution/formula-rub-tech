@@ -53,7 +53,7 @@ export default function MobileNav({ isOpen, onClose }: MobileNavProps) {
           </Link>
 
           <Link
-            href="#about"
+            href="/about-us"
             onClick={onClose}
             className="block px-3 py-2.5 rounded-lg text-base font-bold text-slate-700 hover:bg-slate-50 hover:text-brand-orange transition-colors"
           >
@@ -81,10 +81,18 @@ export default function MobileNav({ isOpen, onClose }: MobileNavProps) {
 
             {productsOpen && (
               <div className="bg-white divide-y divide-slate-100 p-2 space-y-1 max-h-72 overflow-y-auto">
+                <Link
+                  href="/products"
+                  onClick={onClose}
+                  className="flex items-center justify-between p-2 rounded-lg bg-orange-50/50 text-[#E23008] text-xs font-bold hover:bg-orange-100/60 transition-colors"
+                >
+                  <span>View All 9 Product Categories</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </Link>
                 {productsData.map((item) => (
                   <Link
                     key={item.id}
-                    href={`#product-${item.slug}`}
+                    href={`/products/${item.slug}`}
                     onClick={onClose}
                     className="flex items-center gap-3 p-2 rounded-lg hover:bg-slate-50 text-slate-700 hover:text-brand-orange transition-colors"
                   >
@@ -112,7 +120,7 @@ export default function MobileNav({ isOpen, onClose }: MobileNavProps) {
           </div>
 
           <Link
-            href="#manufacturing"
+            href="/manufacturing"
             onClick={onClose}
             className="block px-3 py-2.5 rounded-lg text-base font-bold text-slate-700 hover:bg-slate-50 hover:text-brand-orange transition-colors"
           >
@@ -120,7 +128,7 @@ export default function MobileNav({ isOpen, onClose }: MobileNavProps) {
           </Link>
 
           <Link
-            href="#materials"
+            href="/materials"
             onClick={onClose}
             className="block px-3 py-2.5 rounded-lg text-base font-bold text-slate-700 hover:bg-slate-50 hover:text-brand-orange transition-colors"
           >
@@ -128,7 +136,7 @@ export default function MobileNav({ isOpen, onClose }: MobileNavProps) {
           </Link>
 
           <Link
-            href="#quality"
+            href="/quality-assurance"
             onClick={onClose}
             className="block px-3 py-2.5 rounded-lg text-base font-bold text-slate-700 hover:bg-slate-50 hover:text-brand-orange transition-colors"
           >
@@ -136,7 +144,7 @@ export default function MobileNav({ isOpen, onClose }: MobileNavProps) {
           </Link>
 
           <Link
-            href="#gallery"
+            href="/gallery"
             onClick={onClose}
             className="block px-3 py-2.5 rounded-lg text-base font-bold text-slate-700 hover:bg-slate-50 hover:text-brand-orange transition-colors"
           >
@@ -144,7 +152,7 @@ export default function MobileNav({ isOpen, onClose }: MobileNavProps) {
           </Link>
 
           <Link
-            href="#enquiry"
+            href="/contact-us"
             onClick={onClose}
             className="block px-3 py-2.5 rounded-lg text-base font-bold text-slate-700 hover:bg-slate-50 hover:text-brand-orange transition-colors"
           >

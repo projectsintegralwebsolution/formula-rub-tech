@@ -5,13 +5,15 @@ import React, { createContext, useContext, useState, useCallback, useEffect, Rea
 interface EnquiryModalContextType {
   isOpen: boolean;
   prefilledCategory: string;
-  openEnquiryModal: (category?: string) => void;
+  prefilledMaterial: string;
+  openEnquiryModal: (category?: string, material?: string) => void;
   closeEnquiryModal: () => void;
 }
 
 const EnquiryModalContext = createContext<EnquiryModalContextType>({
   isOpen: false,
   prefilledCategory: "",
+  prefilledMaterial: "",
   openEnquiryModal: () => {},
   closeEnquiryModal: () => {},
 });
@@ -19,10 +21,14 @@ const EnquiryModalContext = createContext<EnquiryModalContextType>({
 export function EnquiryModalProvider({ children }: { children: ReactNode }) {
   const [isOpen, setIsOpen] = useState(false);
   const [prefilledCategory, setPrefilledCategory] = useState("");
+  const [prefilledMaterial, setPrefilledMaterial] = useState("");
 
-  const openEnquiryModal = useCallback((category?: string) => {
+  const openEnquiryModal = useCallback((category?: string, material?: string) => {
     if (category) {
       setPrefilledCategory(category);
+    }
+    if (material) {
+      setPrefilledMaterial(material);
     }
     setIsOpen(true);
   }, []);
@@ -34,8 +40,8 @@ export function EnquiryModalProvider({ children }: { children: ReactNode }) {
   // Listen to window-level custom event so any link/button with data-enquiry-modal works seamlessly
   useEffect(() => {
     const handleOpenEvent = (event: Event) => {
-      const customEvent = event as CustomEvent<{ category?: string }>;
-      openEnquiryModal(customEvent.detail?.category);
+      const customEvent = event as CustomEvent<{ category?: string; material?: string }>;
+      openEnquiryModal(customEvent.detail?.category, customEvent.detail?.material);
     };
 
     window.addEventListener("open-enquiry-modal", handleOpenEvent);
@@ -44,7 +50,7 @@ export function EnquiryModalProvider({ children }: { children: ReactNode }) {
 
   return (
     <EnquiryModalContext.Provider
-      value={{ isOpen, prefilledCategory, openEnquiryModal, closeEnquiryModal }}
+      value={{ isOpen, prefilledCategory, prefilledMaterial, openEnquiryModal, closeEnquiryModal }}
     >
       {children}
     </EnquiryModalContext.Provider>

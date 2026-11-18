@@ -53,7 +53,7 @@ export default function Header() {
               </Link>
 
               <Link
-                href="#about"
+                href="/about-us"
                 className="px-3.5 py-2 text-sm font-semibold text-slate-700 hover:text-brand-orange transition-colors rounded-lg"
               >
                 About Us
@@ -64,9 +64,8 @@ export default function Header() {
                 className="relative"
                 onMouseEnter={() => setMegaMenuOpen(true)}
               >
-                <button
-                  type="button"
-                  onClick={() => setMegaMenuOpen(!megaMenuOpen)}
+                <Link
+                  href="/products"
                   className={`inline-flex items-center gap-1.5 px-3.5 py-2 text-sm font-semibold rounded-lg transition-colors focus:outline-none ${
                     megaMenuOpen
                       ? "text-brand-orange bg-orange-50/80"
@@ -80,39 +79,39 @@ export default function Header() {
                       megaMenuOpen ? "rotate-180 text-brand-orange" : "text-slate-400"
                     }`}
                   />
-                </button>
+                </Link>
               </div>
 
               <Link
-                href="#manufacturing"
+                href="/manufacturing"
                 className="px-3.5 py-2 text-sm font-semibold text-slate-700 hover:text-brand-orange transition-colors rounded-lg"
               >
                 Manufacturing
               </Link>
 
               <Link
-                href="#materials"
+                href="/materials"
                 className="px-3.5 py-2 text-sm font-semibold text-slate-700 hover:text-brand-orange transition-colors rounded-lg"
               >
                 Materials
               </Link>
 
               <Link
-                href="#quality"
+                href="/quality-assurance"
                 className="px-3.5 py-2 text-sm font-semibold text-slate-700 hover:text-brand-orange transition-colors rounded-lg"
               >
                 Quality Assurance
               </Link>
 
               <Link
-                href="#gallery"
+                href="/gallery"
                 className="px-3.5 py-2 text-sm font-semibold text-slate-700 hover:text-brand-orange transition-colors rounded-lg"
               >
                 Gallery
               </Link>
 
               <Link
-                href="#enquiry"
+                href="/contact-us"
                 className="px-3.5 py-2 text-sm font-semibold text-slate-700 hover:text-brand-orange transition-colors rounded-lg"
               >
                 Contact

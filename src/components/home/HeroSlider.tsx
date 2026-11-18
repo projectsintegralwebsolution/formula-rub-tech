@@ -27,7 +27,7 @@ const slides: Slide[] = [
     description:
       "Delivering dependable rubber components through advanced manufacturing, quality materials and customized engineering.",
     primaryCtaText: "Explore Our Products",
-    primaryCtaHref: "#products",
+    primaryCtaHref: "/products",
     secondaryCtaText: "Request Technical Quote",
     secondaryCtaHref: "#enquiry",
     image: "/images/hero-banner.jpg",
@@ -42,7 +42,7 @@ const slides: Slide[] = [
     primaryCtaText: "Discuss Your Requirement",
     primaryCtaHref: "#enquiry",
     secondaryCtaText: "Discover Machinery",
-    secondaryCtaHref: "#manufacturing",
+    secondaryCtaHref: "/manufacturing",
     image: "/images/hero-slide-2.jpg",
     badgeText: "In-House Tooling & Formulation",
   },

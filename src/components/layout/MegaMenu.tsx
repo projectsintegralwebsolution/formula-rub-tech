@@ -52,11 +52,11 @@ export default function MegaMenu({ isOpen, onClose }: MegaMenuProps) {
             </h3>
           </div>
           <Link
-            href="#products"
+            href="/products"
             onClick={onClose}
             className="mt-1 sm:mt-0 inline-flex items-center text-xs font-semibold text-brand-blue hover:text-brand-orange transition-colors group"
           >
-            <span>View All 9 Product Categories On Homepage</span>
+            <span>View Complete Products Catalogue</span>
             <ArrowRight className="w-3.5 h-3.5 ml-1 transition-transform group-hover:translate-x-1" />
           </Link>
         </div>
@@ -67,7 +67,7 @@ export default function MegaMenu({ isOpen, onClose }: MegaMenuProps) {
             return (
               <Link
                 key={product.id}
-                href={`#product-${product.slug}`}
+                href={`/products/${product.slug}`}
                 onClick={onClose}
                 className="group flex items-start gap-2.5 p-2 rounded-xl border border-slate-100 hover:border-brand-orange/40 hover:bg-slate-50/80 transition-all duration-200"
               >

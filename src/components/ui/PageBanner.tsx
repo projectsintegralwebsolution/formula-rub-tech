@@ -1,7 +1,10 @@
+"use client";
+
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ChevronRight } from "lucide-react";
+import { ChevronRight, ArrowRight, ShieldCheck } from "lucide-react";
+import { useEnquiryModal } from "@/context/EnquiryModalContext";
 
 interface PageBannerProps {
   title: string;
@@ -9,6 +12,8 @@ interface PageBannerProps {
   eyebrow?: string;
   image?: string;
   breadcrumbs?: Array<{ label: string; href?: string }>;
+  productCategory?: string;
+  showQuoteButton?: boolean;
 }
 
 export default function PageBanner({
@@ -17,7 +22,11 @@ export default function PageBanner({
   eyebrow = "FORMULA RUB TECH",
   image = "/images/hero-banner.jpg",
   breadcrumbs = [{ label: "Home", href: "/" }],
+  productCategory,
+  showQuoteButton = false,
 }: PageBannerProps) {
+  const { openEnquiryModal } = useEnquiryModal();
+
   return (
     // Height reduced by exactly 50px (from standard h-[280px]/[320px]/[360px] to h-[230px]/[270px]/[310px])
     <section className="relative w-full h-[230px] sm:h-[270px] lg:h-[310px] bg-brand-navy-deep text-white overflow-hidden flex items-center">
@@ -31,25 +40,28 @@ export default function PageBanner({
           sizes="100vw"
           className="object-cover object-center opacity-30"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-brand-navy-deep via-brand-navy-deep/85 to-brand-navy-deep/60" />
+        <div className="absolute inset-0 bg-gradient-to-r from-brand-navy-deep via-brand-navy-deep/90 to-brand-navy-deep/65" />
       </div>
 
       {/* Content */}
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
-        <div className="max-w-3xl space-y-2 sm:space-y-3">
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div className="max-w-3xl space-y-2 sm:space-y-2.5">
           {/* Eyebrow */}
-          <span className="inline-block text-[11px] font-bold tracking-widest text-brand-orange uppercase">
-            {eyebrow}
-          </span>
+          <div className="flex items-center gap-2">
+            <span className="w-1.5 h-1.5 rounded-full bg-brand-orange animate-pulse" />
+            <span className="text-[11px] font-bold tracking-widest text-brand-orange uppercase">
+              {eyebrow}
+            </span>
+          </div>
 
           {/* Heading */}
-          <h1 className="font-heading text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white tracking-tight">
+          <h1 className="font-heading text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white tracking-tight leading-tight">
             {title}
           </h1>
 
           {/* Subtitle */}
           {subtitle && (
-            <p className="text-xs sm:text-sm text-slate-300 max-w-2xl leading-relaxed">
+            <p className="text-xs sm:text-sm text-slate-300 max-w-2xl leading-relaxed font-normal line-clamp-2">
               {subtitle}
             </p>
           )}
@@ -75,6 +87,20 @@ export default function PageBanner({
             </nav>
           )}
         </div>
+
+        {/* Optional Action CTA in Banner */}
+        {showQuoteButton && (
+          <div className="shrink-0 pt-2 md:pt-0">
+            <button
+              type="button"
+              onClick={() => openEnquiryModal(productCategory)}
+              className="inline-flex items-center justify-center gap-2 px-5 py-2.5 sm:px-6 sm:py-3 rounded-xl font-heading font-bold text-xs sm:text-sm text-white bg-brand-orange hover:bg-brand-orange-dark shadow-lg transition-all duration-200 group cursor-pointer"
+            >
+              <span>Request a Quote</span>
+              <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+            </button>
+          </div>
+        )}
       </div>
     </section>
   );

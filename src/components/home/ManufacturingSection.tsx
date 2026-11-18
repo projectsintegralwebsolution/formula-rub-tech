@@ -117,7 +117,14 @@ export default function ManufacturingSection() {
         </div>
 
         {/* Bottom CTA */}
-        <div className="mt-16 text-center">
+        <div className="mt-16 text-center flex flex-wrap items-center justify-center gap-4">
+          <Link
+            href="/manufacturing"
+            className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-xl font-heading font-bold text-sm sm:text-base text-brand-navy hover:text-brand-orange bg-slate-100 hover:bg-slate-200/80 transition-all duration-200"
+          >
+            <span>Explore Full Plant Infrastructure</span>
+            <ArrowRight className="w-4 h-4" />
+          </Link>
           <button
             type="button"
             onClick={() => openEnquiryModal()}

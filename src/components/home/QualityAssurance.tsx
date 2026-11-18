@@ -119,13 +119,21 @@ export default function QualityAssurance() {
               Every customer drawing has critical sealing and mounting tolerances. Whether producing Shore 40 A soft silicone bellows or Shore 90 A rigid hydraulic U-seals, our multi-stage inspection eliminates dimensional deviation and assures consistent performance.
             </p>
 
-            <div className="pt-2">
+            <div className="pt-2 flex flex-wrap items-center gap-4">
+              <Link
+                href="/quality-assurance"
+                className="inline-flex items-center gap-2 text-sm font-bold text-brand-navy hover:text-brand-orange transition-colors"
+              >
+                <span>View Full Quality Protocols &amp; Testing</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+              <span className="text-slate-300 hidden sm:inline">|</span>
               <button
                 type="button"
                 onClick={() => openEnquiryModal()}
                 className="inline-flex items-center gap-2 text-sm font-bold text-brand-orange hover:text-brand-orange-dark transition-colors cursor-pointer"
               >
-                <span>Request Certificate of Analysis &amp; Batch Reports</span>
+                <span>Request Certificate of Analysis</span>
                 <ArrowRight className="w-4 h-4" />
               </button>
             </div>

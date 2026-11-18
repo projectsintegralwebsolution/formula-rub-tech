@@ -31,7 +31,7 @@ const materialOptions = [
 ];
 
 export default function EnquiryPopup() {
-  const { isOpen, prefilledCategory, closeEnquiryModal } = useEnquiryModal();
+  const { isOpen, prefilledCategory, prefilledMaterial, closeEnquiryModal } = useEnquiryModal();
 
   const [formData, setFormData] = useState({
     fullName: "",
@@ -55,6 +55,20 @@ export default function EnquiryPopup() {
       setFormData((prev) => ({ ...prev, productCategory: prefilledCategory }));
     }
   }, [prefilledCategory]);
+
+  // Sync prefilled material when opening modal
+  useEffect(() => {
+    if (prefilledMaterial) {
+      const target = prefilledMaterial.toLowerCase();
+      const matched = materialOptions.find((m) => {
+        const ml = m.toLowerCase();
+        return ml.includes(target) || target.includes(ml.split(" ")[0]);
+      });
+      if (matched) {
+        setFormData((prev) => ({ ...prev, materialRequirement: matched }));
+      }
+    }
+  }, [prefilledMaterial]);
 
   // Lock body scroll when modal is open and handle Escape key
   useEffect(() => {

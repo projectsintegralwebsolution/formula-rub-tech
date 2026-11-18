@@ -56,43 +56,43 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="#about" className="hover:text-brand-orange transition-colors flex items-center gap-1.5">
+                <Link href="/about-us" className="hover:text-brand-orange transition-colors flex items-center gap-1.5">
                   <ChevronRight className="w-3.5 h-3.5 text-brand-orange" />
                   <span>About Us</span>
                 </Link>
               </li>
               <li>
-                <Link href="#products" className="hover:text-brand-orange transition-colors flex items-center gap-1.5">
+                <Link href="/products" className="hover:text-brand-orange transition-colors flex items-center gap-1.5">
                   <ChevronRight className="w-3.5 h-3.5 text-brand-orange" />
                   <span>Products</span>
                 </Link>
               </li>
               <li>
-                <Link href="#manufacturing" className="hover:text-brand-orange transition-colors flex items-center gap-1.5">
+                <Link href="/manufacturing" className="hover:text-brand-orange transition-colors flex items-center gap-1.5">
                   <ChevronRight className="w-3.5 h-3.5 text-brand-orange" />
                   <span>Manufacturing</span>
                 </Link>
               </li>
               <li>
-                <Link href="#materials" className="hover:text-brand-orange transition-colors flex items-center gap-1.5">
+                <Link href="/materials" className="hover:text-brand-orange transition-colors flex items-center gap-1.5">
                   <ChevronRight className="w-3.5 h-3.5 text-brand-orange" />
                   <span>Materials</span>
                 </Link>
               </li>
               <li>
-                <Link href="#quality" className="hover:text-brand-orange transition-colors flex items-center gap-1.5">
+                <Link href="/quality-assurance" className="hover:text-brand-orange transition-colors flex items-center gap-1.5">
                   <ChevronRight className="w-3.5 h-3.5 text-brand-orange" />
                   <span>Quality Assurance</span>
                 </Link>
               </li>
               <li>
-                <Link href="#gallery" className="hover:text-brand-orange transition-colors flex items-center gap-1.5">
+                <Link href="/gallery" className="hover:text-brand-orange transition-colors flex items-center gap-1.5">
                   <ChevronRight className="w-3.5 h-3.5 text-brand-orange" />
                   <span>Gallery</span>
                 </Link>
               </li>
               <li>
-                <Link href="#enquiry" className="hover:text-brand-orange transition-colors flex items-center gap-1.5">
+                <Link href="/contact-us" className="hover:text-brand-orange transition-colors flex items-center gap-1.5">
                   <ChevronRight className="w-3.5 h-3.5 text-brand-orange" />
                   <span>Contact Us</span>
                 </Link>
@@ -109,7 +109,7 @@ export default function Footer() {
               {productsData.map((prod) => (
                 <li key={prod.id}>
                   <Link
-                    href={`#product-${prod.slug}`}
+                    href={`/products/${prod.slug}`}
                     className="hover:text-brand-orange transition-colors flex items-center gap-1.5 text-slate-300"
                   >
                     <span className="w-1.5 h-1.5 rounded-full bg-brand-orange shrink-0" />

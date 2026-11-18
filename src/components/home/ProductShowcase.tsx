@@ -131,8 +131,14 @@ export default function ProductShowcase() {
                 <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
               </button>
               <Link
-                href="#materials"
+                href="/products"
                 className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl font-heading font-semibold text-sm text-brand-navy hover:text-brand-orange bg-white border border-slate-300 shadow-sm transition-colors"
+              >
+                <span>Browse Products Catalogue</span>
+              </Link>
+              <Link
+                href="/materials"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl font-heading font-semibold text-sm text-slate-600 hover:text-brand-orange bg-transparent hover:bg-slate-100 transition-colors"
               >
                 <span>Compare Rubber Materials</span>
               </Link>
@@ -228,9 +234,14 @@ export default function ProductShowcase() {
 
               {/* Action in Modal */}
               <div className="pt-4 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-3">
-                <span className="text-xs text-slate-500">
-                  Tooling &amp; sample batches ready upon technical drawing review.
-                </span>
+                <Link
+                  href={`/products/${activeModalProduct.slug}`}
+                  onClick={() => setActiveModalProduct(null)}
+                  className="text-xs font-bold text-brand-blue hover:text-brand-orange transition-colors flex items-center gap-1"
+                >
+                  <span>Open Dedicated Page &amp; Full Specs</span>
+                  <ChevronRight className="w-3.5 h-3.5" />
+                </Link>
                 <button
                   type="button"
                   onClick={() => {

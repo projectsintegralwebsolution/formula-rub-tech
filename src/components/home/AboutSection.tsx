@@ -96,15 +96,15 @@ export default function AboutSection() {
             {/* CTAs */}
             <div className="pt-4 flex flex-wrap items-center gap-4">
               <Link
-                href="#manufacturing"
+                href="/about-us"
                 className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl font-heading font-bold text-sm text-white bg-brand-navy hover:bg-brand-orange transition-all duration-200 shadow-sm hover:shadow group"
               >
-                <span>Read More About Our Capabilities</span>
+                <span>Read More About Our Company</span>
                 <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
               </Link>
 
               <Link
-                href="#products"
+                href="/products"
                 className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl font-heading font-semibold text-sm text-brand-navy hover:text-brand-orange bg-slate-100 hover:bg-slate-200/80 transition-colors"
               >
                 <span>Explore 9 Product Categories</span>

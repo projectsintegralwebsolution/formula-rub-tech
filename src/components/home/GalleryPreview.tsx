@@ -79,10 +79,10 @@ export default function GalleryPreview() {
           </div>
 
           <Link
-            href="#enquiry"
+            href="/gallery"
             className="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-heading font-bold text-sm text-brand-navy hover:text-brand-orange bg-slate-100 hover:bg-slate-200 transition-colors shrink-0 self-start md:self-end"
           >
-            <span>Request Full Workshop Catalog</span>
+            <span>View Full Facility Gallery</span>
             <ArrowRight className="w-4 h-4" />
           </Link>
         </div>
